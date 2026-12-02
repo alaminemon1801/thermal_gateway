@@ -1,0 +1,7 @@
+THERMAL GATEWAY
+Extract the folder to a writable location. With Python 3 installed, double-click Start-Windows.bat or run python3 gateway.py on macOS/Linux. Open http://localhost:8766 and keep the terminal running. All assets and monitoring run locally. The gateway stores readings, events and runs in thermal.sqlite3 beside gateway.py. This edition starts a new database independent of the earlier browser-only history.
+
+DEMO
+Open Sensor simulator, select Kitchen, choose Silent sensor and Run scenario. Select Kitchen on the dashboard. The simulated sensor reports the reset threshold, then the alert threshold. Automatic cooling is confirmed. After the configured silence timeout, the monitor labels the current temperature unknown and keeps the incident open. A fresh recovery sample closes the incident. Evaluation shows the count and timing for the replay. Lost peak deliberately withholds the only hot sample; the expected result is one missed episode. Cooling without recovery ends with the incident open. Pause suspends scenario inputs; sensor and device clocks continue running.
+
+The room chart displays 80 recent samples. History and incident browsing use the latest 1000 events; all records persist in SQLite. Gateway processing and simulated device confirmation have different timing boundaries. Browser refreshes approximately every 1.2 seconds. Threshold settings apply to subsequent samples. Run one scenario per room at a time. Use a single running instance for each database.
